@@ -1,12 +1,18 @@
 import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
-import logoAsset from "@/assets/surplushub-logo.jpg.asset.json";
+import { useLanguage } from "@/lib/i18n";
 
 export function Logo({ onDark = false, className }: { onDark?: boolean; className?: string }) {
+  const { t } = useLanguage();
+
   return (
-    <Link to="/" className={cn("group flex items-center gap-2.5", className)}>
-      <span className="flex size-9 items-center justify-center overflow-hidden rounded-full bg-white transition-transform group-hover:scale-105">
-        <img src={logoAsset.url} alt="SurplusHub logo" className="size-9 object-contain" />
+    <Link to="/" className={cn("group flex items-center gap-3", className)}>
+      <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white transition-transform group-hover:scale-105 sm:size-[52px]">
+        <img
+          src="/images/surplushub-logo.png"
+          alt="SurplusHub logo"
+          className="h-full w-full object-cover"
+        />
       </span>
       <span className="leading-tight">
         <span
@@ -23,7 +29,7 @@ export function Logo({ onDark = false, className }: { onDark?: boolean; classNam
             onDark ? "text-forest-foreground/60" : "text-muted-foreground",
           )}
         >
-          Circular B2B
+          {t("logo.tagline")}
         </span>
       </span>
     </Link>
